@@ -340,9 +340,6 @@
   h1.home__shortened_name {
     display: block;
   }
-}
-
-@media screen and (max-width: 400px) {
 
   .home-availability--container {
     display: none;
