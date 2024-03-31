@@ -169,7 +169,7 @@ h2.notfound.subheading  {
 
 }
 
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 400px) {
 
   .notfound.heading h1 {
     font-size: 125px;
