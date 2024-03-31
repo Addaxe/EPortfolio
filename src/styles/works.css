@@ -56,6 +56,7 @@ button.carousel__cell_next:hover .arrow_icon {
 
 button.carousel__cell_prev .arrow_icon,
 button.carousel__cell_next .arrow_icon {
+  color: #000;
   font-size: 30px;
 }
 
