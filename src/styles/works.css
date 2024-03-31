@@ -1,0 +1,327 @@
+.works_page__container {
+  background:
+    radial-gradient(circle at bottom left, #6c3a7f, transparent 300px),
+    radial-gradient(circle at bottom right, #7f723a, transparent 300px) !important;
+}
+
+.works__content_container {
+  align-items: center;
+  display: flex;
+  gap: 40px;
+  height: calc(100% - 80px);
+  justify-content: center;
+  width: calc(100% - 130px);
+}
+
+.carousel__prev_container,
+.carousel__next_container {
+  border-radius: 100px;
+  height: fit-content;
+  padding: 2px;
+  width: fit-content;
+}
+
+.carousel__prev_container {
+  background-color: #ff79f7;
+  margin-left: 50px;
+}
+
+.carousel__next_container {
+  background-color: #fed32f;
+  margin-right: 50px;
+}
+
+button.carousel__cell_prev,
+button.carousel__cell_next {
+  align-items: center;
+  background-color: #fff;
+  border-radius: 100%;
+  border: solid 3px #000;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  transition: all .2s ease;
+}
+
+button.carousel__cell_prev:hover,
+button.carousel__cell_next:hover {
+  background-color: #000;
+}
+
+button.carousel__cell_prev:hover .arrow_icon,
+button.carousel__cell_next:hover .arrow_icon {
+  color: #fff;
+}
+
+button.carousel__cell_prev .arrow_icon,
+button.carousel__cell_next .arrow_icon {
+  font-size: 30px;
+}
+
+.carousel__container {
+  align-items: center;
+  animation: fadeInBottom ease;
+  animation-duration: 0.8s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+  display: flex;
+  gap: 40px;
+  height: calc(100% - 20px);
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+}
+
+.scene {
+  height: calc(100% - 50px);
+  perspective: 1000px;
+  position: relative;
+}
+
+.carousel {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+  width: 100%;
+}
+
+.carousel__cell {
+  background: linear-gradient(45deg, #ff79f7, #fed32f);
+  /* background: linear-gradient(45deg, #51f9ff, #e795ff); */
+  backface-visibility: hidden;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px #ff9ef9 !important;
+  color: #fff;
+  font-family: "BigShouldersDisplay";
+  font-weight: bold;
+  height: 600px;
+  overflow: hidden;
+  position: absolute;
+}
+
+.carousel__cell_content {
+  background-color: #0e0e0e;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 24px);
+  margin: 2px;
+  padding: 10px;
+  width: calc(100% - 24px);
+}
+
+.carousel__cell_header {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  padding: 5px 0px;
+  position: relative;
+}
+
+.carousel__cell_timeline {
+  align-items: center;
+  background-color: #000;
+  border: solid 2px #ffd591;
+  border-radius: 5px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  padding: 5px 10px;
+  white-space: nowrap;
+  width: auto;
+}
+
+.carousel__cell_timeline h1,
+.carousel__cell_timeline h2,
+.carousel__cell_techstack h1 {
+  margin: 0;
+}
+
+.carousel__cell_timeline h1 {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.carousel__cell_timeline h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.carousel__cell_headings {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.carousel__cell_title {
+  font-size: 30px;
+  margin-bottom: 5px;
+  text-align: center;
+  width: 100%;
+}
+
+.carousel__cell_techstack {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.carousel__cell_techstack h1 {
+  background-color: #fff;
+  border-radius: 5px;
+  color: black;
+  font-size: 26px;
+  padding: 5px 15px;
+}
+
+.carousel__cell_images {
+  background-color: grey;
+  border-radius: 5px;
+  height: 300px;
+  margin-top: 10px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.carousel__cell_images img.work_image {
+  /* height: 100%; */
+  width: 100%;
+  position: absolute;
+}
+
+.carousel__cell_images .arrow_icon {
+  font-size: 32px;
+}
+
+.carousel__image_prev_button,
+.carousel__image_next_button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  margin-top: -20px;
+  padding: 10px;
+  position: absolute;
+  top: 50%;
+}
+
+.carousel__image_next_button {
+  right: 0;
+}
+
+.carousel__cell_description {
+  align-items: center;
+  display: flex;
+  font-size: 24px;
+  height: calc(100% - 430px);
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+  width: calc(100% - 20px);
+}
+
+.works__carousel_buttons_mobile {
+  display: none;
+}
+
+@media screen and (max-width: 1100px) {
+
+  .works__content_container {
+    flex-direction: column;
+    gap: 20px;
+    height: calc(100% - 60px);
+    width: calc(100% - 60px);
+  }
+
+  .carousel__cell {
+    height: 550px;
+  }
+
+  .carousel__prev_container,
+  .carousel__next_container {
+    display: none;
+  }
+
+  .works__carousel_buttons_mobile {
+    align-items: center;
+    display: flex;
+    gap: 80px;
+    height: fit-content;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .works__carousel_buttons_mobile .carousel__prev_container,
+  .works__carousel_buttons_mobile .carousel__next_container {
+    display: block;
+  }
+
+}
+
+@media screen and (max-width: 768px) {
+
+  .carousel__container {
+    height: calc(100% - 160px);
+  }
+
+  .carousel__cell_header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .carousel__cell_title {
+    font-size: 26px;
+  }
+
+  .carousel__cell_techstack h1 {
+    font-size: 22px;
+    padding: 5px 10px;
+  }
+
+  .carousel__cell_timeline {
+    flex-direction: row-reverse;
+    gap: 10px;
+
+  }
+
+  .carousel__cell_timeline h1 {
+    font-size: 30px;
+  }
+
+  .carousel__cell_timeline h2 {
+    font-size: 30px;
+  }
+
+  .carousel__cell_images {
+    height: 275px;
+  }
+
+  .carousel__cell_images .arrow_icon {
+    font-size: 28px;
+  }
+
+  .carousel__cell_description {
+    font-size: 20px;
+  }
+
+}
+
+
+@media screen and (max-width: 480px) {
+
+  .works__content_container {
+    width: calc(100% - 40px);
+  }
+
+}

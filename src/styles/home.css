@@ -1,0 +1,342 @@
+.home_page__container {
+  background: #000;
+  /* radial-gradient(circle at 70% 45%, #522662, transparent 250px),
+  radial-gradient(circle at 80% 40%, #263c7d, transparent 250px); */
+}
+
+.contents--container {
+  animation: borderGrowth ease;
+  animation-duration: 1.5s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+  border-left: #fff solid 2px;
+  border-right: #fff solid 2px;
+  color: #fff;
+  display: flex;
+  font-family: "BigShouldersDisplay";
+  height: calc(100% - 120px);
+  opacity: 0;
+  padding: 0px 60px;
+  position: absolute;
+  width: calc(100% - 240px);
+}
+
+.home-mobile--container {
+  display: none;
+}
+
+.home-left--container {
+  animation: fadeInLeft ease;
+  animation-duration: 1.3s;
+  animation-delay: 1.5s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  opacity: 0;
+  width: 60%;
+}
+
+.home-availability--container {
+  border: #fff solid 2px;
+  display: flex;
+  flex-direction: row;
+  width: fit-content;
+}
+
+.home-availability--text {
+  align-items: center;
+  font-size: 28px;
+  font-weight: bold;
+  padding: 15px 0px 15px 20px;
+  width: 90px;
+}
+
+.home-availability--date {
+  padding: 15px 20px 15px 10px;
+  text-align: right;
+}
+
+.home-availability--text,
+.home-availability--date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-availability--date h1 {
+  font-size: 78px;
+  margin: 0;
+}
+
+.home-availability--date h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.home--diagonal-line {
+  width: 60px;
+}
+
+.home_intro__container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.home_intro__container h1 {
+  font-family: "BigShouldersDisplay";
+  font-size: 65px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.home_intro__container p {
+  font-family: "BigShouldersText";
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin: 0;
+  max-width: 600px;
+}
+
+.home_intro__button {
+  background: linear-gradient(45deg, #ff79f7, #fed32f);
+  /* background: linear-gradient(45deg, #51f9ff, #e795ff); */
+  border-radius: 100px;
+  height: fit-content;
+  padding: 2px;
+  width: fit-content;
+}
+
+.home_intro__container a {
+  align-items: center;
+  background-color: #fff;
+  border: solid 3px #000;
+  border-radius: 100px;
+  color: #000;
+  cursor: pointer;
+  display: flex;
+  font-family: "BarlowCondensedSemiBold";
+  font-size: 22px;
+  font-weight: normal;
+  gap: 10px;
+  letter-spacing: 2px;
+  padding-left: 20px;
+  text-decoration: none;
+  transition: all .2s ease;
+  width: fit-content;
+}
+
+.home_intro__arrow {
+  background-color: #000;
+  border: solid 2px #fff;
+  border-radius: 100px;
+  color: #fff;
+  font-size: 22px;
+  padding: 10px;
+}
+
+.home_intro__container a:hover {
+  background-color: #000;
+  color: #fff;
+  transition: all .2s ease;
+}
+
+.home_intro__container a:hover .home_intro__arrow {
+  background-color: #fff;
+  border: solid 2px #000;
+  color: #000;
+}
+
+
+.home-right--container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  width: 40%;
+}
+
+/* .home-cyberorb--model {
+  background: 
+    radial-gradient(circle at center, #6d3283, transparent 250px),
+    radial-gradient(circle at center, #3453b1, transparent 250px);
+} */
+
+.home-cyberorb--model canvas {
+  animation: fadeIn ease;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+
+  opacity: 0;
+  height: 500px !important;
+}
+
+.home-positions--container {
+  animation: fadeInRight ease;
+  animation-delay: 1.5s;
+  animation-duration: 1.3s;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+
+  opacity: 0;
+  width: 100%;
+}
+
+.home-positions--container h1 {
+  font-size: 52px;
+  margin: 0;
+  text-align: right;
+}
+
+@media screen and (max-width: 1279px) {
+
+  .home_intro__container h1 {
+    font-size: 62px;
+  }
+
+  .home_intro__container p {
+    font-size: 25px;
+  }
+
+  .home_intro__container a {
+    font-size: 20px;
+    gap: 5px !important;
+  }
+
+  .home_intro__arrow {
+    font-size: 20px !important;
+  }
+
+
+  .home-cyberorb--model canvas {
+    height: 400px !important;
+  }
+
+  .home-positions--container h1 {
+    font-size: 48px;
+  }
+  
+  .home-availability--text {
+    font-size: 26px;
+    padding: 10px 0px 10px 24px;
+    width: 70px;
+  }
+
+  .home--diagonal-line {
+    width: 40px;
+  }
+
+  .home-availability--date {
+    padding: 10px 16px 10px 10px;
+  }
+
+  .home-availability--date h1 {
+    font-size: 72px;
+  }
+
+  .home-availability--date h2 {
+    font-size: 26px;
+  }
+
+}
+
+@media screen and (max-width: 768px) {
+
+  .contents--container {
+    align-items: center;
+    height: calc(100% - 60px);
+    padding: 0px 20px;
+    width: calc(100% - 80px);
+  }
+
+  .home-left--container,
+  .home-right--container {
+    display: none;
+  }
+
+  .home-mobile--container {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .home-cyberorb--model canvas,
+  .home_intro__container,
+  .home-positions--container,
+  .home-availability--container {
+    animation: fadeIn ease;
+    animation-duration: 2.8s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: 1;
+    opacity: 0;
+  }
+
+  .home-cyberorb--model canvas {
+    height: 150px !important;
+    opacity: 0;
+  }
+
+  .home_intro__container {
+    align-items: center;
+    animation-delay: 0.4s;
+    gap: 15px;
+    margin: 20px 0px 35px 0px;
+    text-align: center;
+  }
+
+  .home_intro__container h1 {
+    font-size: 42px;
+  }
+
+  h1.home__shortened_name {
+    display: none;
+  }
+
+  .home_intro__container p {
+    font-size: 20px;
+  }
+
+  .home_intro__button {
+    margin-top: 5px;
+  }
+
+  .home_intro__container a {
+    font-size: 18px;
+    gap: 5px !important;
+  }
+
+  .home_intro__arrow {
+    font-size: 18px !important;
+  }
+
+  .home-positions--container {
+    animation-delay: 0.8s;
+    margin-bottom: 35px;
+  }
+
+  .home-positions--container h1 {
+    font-size: 32px;
+    text-align: center;
+  }
+
+  .home-availability--container {
+    animation-delay: 1.2s;
+  }
+
+}
+
+@media screen and (max-width: 480px) {
+  h1.home__full_name {
+    display: none;
+  }
+  
+  h1.home__shortened_name {
+    display: block;
+  }
+}
