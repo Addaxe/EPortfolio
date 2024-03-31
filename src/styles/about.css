@@ -6,7 +6,7 @@
   align-items: center;
   display: flex;
   font-size: 24px;
-  gap: 40px;
+  gap: 20px;
   height: calc(100% - 180px);
   justify-content: center;
   overflow: hidden;
@@ -27,7 +27,7 @@
   color: #fff;
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 10px;
   height: 100%;
   justify-content: center;
   overflow-y: scroll;
@@ -112,6 +112,10 @@
     height: calc(100% - 60px);
     width: calc(100% - 50px);
   }
+  
+  .about__description_container {
+    padding: 20px;
+  }
 
   .about__description_container h1 { 
     font-size: 42px;
@@ -125,6 +129,11 @@
 
 @media screen and (max-width: 480px) {
 
+
+  .about__content_container {
+    height: calc(100% - 40px);
+  }
+
   .about__image_container {
     height: 300px;
   }
@@ -135,6 +144,22 @@
 
   .about__description_container p { 
     font-size: 20px;
+  }
+
+}
+
+@media screen and (max-width: 400px) {
+
+  .about__image_container {
+    height: 250px;
+  }
+
+  .about__description_container h1 { 
+    font-size: 32px;
+  }
+
+  .about__description_container p { 
+    font-size: 18px;
   }
 
 }

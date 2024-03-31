@@ -151,3 +151,16 @@
     opacity: 0;
   }
 }
+
+@media screen and (max-width: 480px) {
+
+  .contact_links__container h1 {
+    font-size: 40px;
+  }
+
+  .contact_cyberorb__model canvas {
+    height: 150px !important;
+    opacity: 0;
+  }
+
+}
