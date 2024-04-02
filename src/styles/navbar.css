@@ -8,8 +8,14 @@
   width: 300px;
 }
 
-.logo--container img {
-  margin-left: 30px;
+.logo--container a {
+  background: url('https://www.ariannaescobar.com/assets/logo.png');
+  background-repeat: no-repeat;
+  background-size: 95px 48.7px;
+  height: 48.7px;
+  margin: 0px 0px 0px 30px;
+  padding: 0;
+  text-indent: -999px;
   width: 95px;
 }
 
@@ -107,7 +113,9 @@ ul.navbar_contents__desktop a.active {
     padding: 10px 25px;
   }
 
-  .logo--container img {
+  .logo--container a {
+    background-size: 90px 46.1px;
+    height: 46.1px;
     width: 90px;
   }
 
@@ -118,7 +126,9 @@ ul.navbar_contents__desktop a.active {
 
 @media screen and (max-width: 930px) {
 
-  .logo--container img {
+  .logo--container a {
+    background-size: 80px 41px;
+    height: 41px;
     width: 80px;
   }
 
@@ -235,14 +245,9 @@ ul.navbar_contents__desktop a.active {
 
 @media screen and (max-width: 768px) {
 
-  .logo--container img {
-    margin: 0px 0px 0px 30px;
-  }
-
   .contact__burger_menu {
     margin: 0px 35px;
   }
-
 
   ul.navbar_contents__mobile a {
     width: calc(100vw - 200px);
@@ -257,7 +262,9 @@ ul.navbar_contents__desktop a.active {
 
 @media screen and (max-width: 480px) {
 
-  .logo--container img {
+  .logo--container a {
+    background-size: 70px 35.9px;
+    height: 35.9px;
     margin: 0px 0px 0px 25px;
     width: 70px;
   }
@@ -265,6 +272,7 @@ ul.navbar_contents__desktop a.active {
   nav ul.navbar_contents__desktop {
     background-color: #000;
   }
+
   .nav-left-slant,
   .nav-right-slant {
     display: none;
@@ -275,4 +283,3 @@ ul.navbar_contents__desktop a.active {
   }
 
 }
-
