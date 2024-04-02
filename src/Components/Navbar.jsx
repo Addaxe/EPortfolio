@@ -15,7 +15,7 @@ const Navbar = () => {
       <div className="navbar--container">
         <nav>
           <div className="logo--container">
-            <img src="/assets/logo.png" alt="geometric logo lettered AE"/>
+            <a className="logo" href="https://www.ariannaescobar.com/">Arianna Escobar-Reyes</a>
           </div>
           <div className="nav-left-slant">
             <svg width="100px" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
