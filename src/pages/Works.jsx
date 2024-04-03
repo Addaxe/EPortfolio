@@ -27,8 +27,13 @@ const Works = () => {
       year: "2023",
       techStack: ["ReactJS", "PHP", "MySQL"],
       images: [
-        "/assets/work_images/teamwork_tool/club_penguin_gang.png",
-        "/assets/work_images/teamwork_tool/logo.png",
+        "/assets/work_images/teamwork_tool/home_page.png",
+        "/assets/work_images/teamwork_tool/history_page.png",
+        "/assets/work_images/teamwork_tool/library_page.png",
+        "/assets/work_images/teamwork_tool/add_survey.png",
+        "/assets/work_images/teamwork_tool/rubric_criteria.jpg",
+        "/assets/work_images/teamwork_tool/rubric_levels.jpg",
+        "/assets/work_images/teamwork_tool/extend_survey.png",
       ],
       description: "Revamped an entire website used by multiple instructors at my university"
     },
@@ -147,8 +152,8 @@ const Works = () => {
                       className="carousel__cell_images" 
                       style={{
                         backgroundImage: `url(${data.images[currentImageIndex]})`,
+                        backgroundPosition: "left top",
                         backgroundSize: "cover",
-                        backgroundPosition: "center center"
                       }}
                     >
                       <button
