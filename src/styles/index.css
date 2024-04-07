@@ -109,10 +109,10 @@ code {
 .app {
   background-color: #000;
   border-radius: 20px;
-  height: calc(100vh - 80px);
-  margin: 40px;
+  height: calc(100vh - 60px);
+  margin: 30px;
   position: relative;
-  width: calc(100vw - 80px);
+  width: calc(100vw - 60px);
 }
 
 .home_page__container,
