@@ -37,7 +37,7 @@
 
 .about__description_container h1 {
   font-family: "BigShouldersDisplay";
-  font-size: 65px;
+  font-size: 56px;
   letter-spacing: 2px;
   margin: 0;
   width: 100%;
@@ -45,7 +45,7 @@
 
 .about__description_container p {
   font-family: "BarlowCondensedRegular";
-  font-size: 28px;
+  font-size: 24px;
   margin: 0;
   width: 100%;
 }

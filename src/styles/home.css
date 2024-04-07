@@ -13,6 +13,7 @@
   border-right: #fff solid 2px;
   color: #fff;
   display: flex;
+  font-size: 72px;
   font-family: "BigShouldersDisplay";
   height: calc(100% - 120px);
   opacity: 0;
@@ -41,7 +42,7 @@
 }
 
 .home-availability--container {
-  border: #fff solid 2px;
+  border: solid 2px #fff;
   display: flex;
   flex-direction: row;
   width: fit-content;
@@ -49,14 +50,14 @@
 
 .home-availability--text {
   align-items: center;
-  font-size: 28px;
+  font-size: 0.36em;
   font-weight: bold;
-  padding: 15px 0px 15px 20px;
-  width: 90px;
+  padding: 0.54em 0em 0.54em 0.71em;
+  width: 3.21em;
 }
 
 .home-availability--date {
-  padding: 15px 20px 15px 10px;
+  padding: 0.19em 0.26em 0.19em 0.13em;
   text-align: right;
 }
 
@@ -68,38 +69,38 @@
 }
 
 .home-availability--date h1 {
-  font-size: 78px;
+  font-size: 1em;
   margin: 0;
 }
 
 .home-availability--date h2 {
-  font-size: 28px;
+  font-size: 0.36em;
   margin: 0;
 }
 
 .home--diagonal-line {
-  width: 60px;
+  width: 0.77em;
 }
 
 .home_intro__container {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 0.38em;
 }
 
 .home_intro__container h1 {
   font-family: "BigShouldersDisplay";
-  font-size: 65px;
-  letter-spacing: 2px;
+  font-size: 0.83em;
+  letter-spacing: 0.031em;
   margin: 0;
 }
 
 .home_intro__container p {
   font-family: "BigShouldersText";
-  font-size: 28px;
-  letter-spacing: 2px;
+  font-size: 0.36em;
+  letter-spacing: 0.071em;
   margin: 0;
-  max-width: 600px;
+  max-width: 21.43em;
 }
 
 .home_intro__button {
@@ -107,24 +108,24 @@
   /* background: linear-gradient(45deg, #51f9ff, #e795ff); */
   border-radius: 100px;
   height: fit-content;
-  padding: 2px;
+  padding: 0.026em;
   width: fit-content;
 }
 
 .home_intro__container a {
   align-items: center;
   background-color: #fff;
-  border: solid 3px #000;
+  border: solid 0.14em #000;
   border-radius: 100px;
   color: #000;
   cursor: pointer;
   display: flex;
   font-family: "BarlowCondensedSemiBold";
-  font-size: 22px;
+  font-size: 0.28em;
   font-weight: normal;
-  gap: 10px;
-  letter-spacing: 2px;
-  padding-left: 20px;
+  gap: 0.45em;
+  letter-spacing: 0.09em;
+  padding-left: 0.9em;
   text-decoration: none;
   transition: all .2s ease;
   width: fit-content;
@@ -132,11 +133,11 @@
 
 .home_intro__arrow {
   background-color: #000;
-  border: solid 2px #fff;
+  border: solid 0.1em #fff;
   border-radius: 100px;
   color: #fff;
-  font-size: 22px;
-  padding: 10px;
+  font-size: 1.1em;
+  padding: 0.45em;
 }
 
 .home_intro__container a:hover {
@@ -147,12 +148,13 @@
 
 .home_intro__container a:hover .home_intro__arrow {
   background-color: #fff;
-  border: solid 2px #000;
+  border: solid 0.1em #000;
   color: #000;
 }
 
 
 .home-right--container {
+  align-items: flex-end;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -166,14 +168,16 @@
     radial-gradient(circle at center, #3453b1, transparent 250px);
 } */
 
-.home-cyberorb--model canvas {
+.home-cyberorb--model {
   animation: fadeIn ease;
+  animation-delay: 1.5s;
   animation-duration: 3s;
   animation-fill-mode: forwards;
   animation-iteration-count: 1;
 
   opacity: 0;
-  height: 500px !important;
+  height: 6.60em !important;
+  width: 6.60em !important;
 }
 
 .home-positions--container {
@@ -188,7 +192,7 @@
 }
 
 .home-positions--container h1 {
-  font-size: 52px;
+  font-size: 0.722em;
   margin: 0;
   text-align: right;
 }
@@ -196,52 +200,22 @@
 @media screen and (max-width: 1279px),
 screen and (max-height: 868px) {
 
-  .home_intro__container h1 {
-    font-size: 62px;
+  .contents--container {
+    font-size: 65px;
   }
 
-  .home_intro__container p {
-    font-size: 25px;
+}
+
+@media screen and (max-width: 1279px),
+screen and (max-height: 768px) {
+
+  .contents--container {
+    font-size: 56px;
   }
 
-  .home_intro__container a {
-    font-size: 20px;
-    gap: 5px !important;
-  }
-
-  .home_intro__arrow {
-    font-size: 20px !important;
-  }
-
-
-  .home-cyberorb--model canvas {
-    height: 400px !important;
-  }
-
-  .home-positions--container h1 {
-    font-size: 48px;
-  }
-  
-  .home-availability--text {
-    font-size: 26px;
-    padding: 10px 0px 10px 24px;
-    width: 70px;
-  }
-
-  .home--diagonal-line {
-    width: 40px;
-  }
-
-  .home-availability--date {
-    padding: 10px 16px 10px 10px;
-  }
-
-  .home-availability--date h1 {
-    font-size: 72px;
-  }
-
-  .home-availability--date h2 {
-    font-size: 26px;
+  .home-cyberorb--model {
+    height: 5.56em !important; 
+    width: 5.56em !important; 
   }
 
 }
@@ -268,7 +242,7 @@ screen and (max-height: 868px) {
     width: 100%;
   }
 
-  .home-cyberorb--model canvas,
+  .home-cyberorb--model,
   .home_intro__container,
   .home-positions--container,
   .home-availability--container {
@@ -279,7 +253,7 @@ screen and (max-height: 868px) {
     opacity: 0;
   }
 
-  .home-cyberorb--model canvas {
+  .home-cyberorb--model {
     height: 150px !important;
     opacity: 0;
   }

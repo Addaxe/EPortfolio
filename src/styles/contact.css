@@ -31,7 +31,7 @@
 .contact_links__container h1 {
   color: #fff;
   font-family: "BigShouldersDisplay";
-  font-size: 65px;
+  font-size: 56px;
   font-weight: bold;
   letter-spacing: 2px;
   margin: 0;
@@ -40,7 +40,7 @@
 .contact_links__container p {
   color: #fff;
   font-family: "BigShouldersText";
-  font-size: 28px;
+  font-size: 24px;
   letter-spacing: 2px;
   margin: 0;
   max-width: 450px;
@@ -67,7 +67,7 @@
   border: solid 2px #000;
   border-radius: 100px;
   color: #000;
-  font-size: 35px !important;
+  font-size: 28px !important;
   padding: 10px;
 }
 
@@ -83,9 +83,9 @@
   animation-fill-mode: forwards;
   animation-iteration-count: 1;
 
-  height: 500px !important;
+  height: 425px !important;
   opacity: 0;
-  width: 500px !important;
+  width: 425px !important;
 }
 
 /* Smaller desktops and smaller devices
