@@ -10,23 +10,7 @@ const Works = () => {
   const [currentCellSize, setCurrentCellSize] = useState(600);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  useEffect(() => {
-    const updateCellSize = () => {
-      const windowWidth = window.innerWidth;
-      setCurrentCellSize(
-        windowWidth <= 480 ? 340 :
-          windowWidth <= 768 ? 400 :
-            600
-      );
-    };
 
-    updateCellSize();
-    window.addEventListener("resize", updateCellSize);
-
-    return () => {
-      window.removeEventListener("resize", updateCellSize);
-    };
-  }, []);
 
   const cellInfo = [
     {
@@ -43,8 +27,13 @@ const Works = () => {
       year: "2023",
       techStack: ["ReactJS", "PHP", "MySQL"],
       images: [
-        "/assets/work_images/teamwork_tool/club_penguin_gang.png",
-        "/assets/work_images/teamwork_tool/logo.png",
+        "/assets/work_images/teamwork_tool/home_page.png",
+        "/assets/work_images/teamwork_tool/history_page.png",
+        "/assets/work_images/teamwork_tool/library_page.png",
+        "/assets/work_images/teamwork_tool/add_survey.png",
+        "/assets/work_images/teamwork_tool/rubric_criteria.jpg",
+        "/assets/work_images/teamwork_tool/rubric_levels.jpg",
+        "/assets/work_images/teamwork_tool/extend_survey.png",
       ],
       description: "Revamped an entire website used by multiple instructors at my university"
     },
@@ -159,15 +148,14 @@ const Works = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="carousel__cell_images">
-                      {data.images && data.images.length > 0 && (
-                        <img
-                          className="work_image"
-                          src={data.images[currentImageIndex]}
-                          alt={data.images[currentImageIndex].split("/").pop().split(".")[0].replace(/_/g, ' ')} // Using the file name as the caption without the extension
-                        />
-                      )}
-
+                    <div 
+                      className="carousel__cell_images" 
+                      style={{
+                        backgroundImage: `url(${data.images[currentImageIndex]})`,
+                        backgroundPosition: "left top",
+                        backgroundSize: "cover",
+                      }}
+                    >
                       <button
                         className="carousel__image_prev_button"
                         style={{
