@@ -8,7 +8,7 @@
   align-items: center;
   display: flex;
   gap: 40px;
-  height: calc(100% - 80px);
+  height: calc(100% - 40px);
   justify-content: center;
   width: calc(100% - 130px);
 }
@@ -194,7 +194,7 @@ button.carousel__cell_next .arrow_icon {
 }
 
 .carousel__cell_images {
-  background-color: grey;
+  border: solid 2px #fff;
   border-radius: 5px;
   height: 55%;
   margin-top: 0.28em;
@@ -240,6 +240,14 @@ button.carousel__cell_next .arrow_icon {
 
 .works__carousel_buttons_mobile {
   display: none;
+}
+
+@media screen and (max-width: 1279px),
+screen and (max-height: 768px) {
+
+  .carousel__cell_content {
+    font-size: 32px;
+  }
 }
 
 @media screen and (max-width: 1024px) {
