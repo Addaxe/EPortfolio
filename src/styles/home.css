@@ -193,7 +193,8 @@
   text-align: right;
 }
 
-@media screen and (max-width: 1279px) {
+@media screen and (max-width: 1279px),
+screen and (max-height: 868px) {
 
   .home_intro__container h1 {
     font-size: 62px;
