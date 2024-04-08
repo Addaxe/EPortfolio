@@ -196,36 +196,77 @@ button.carousel__cell_next .arrow_icon {
 .carousel__cell_images {
   border: solid 2px #fff;
   border-radius: 5px;
-  height: 55%;
+  height: 50%;
   margin-top: 0.28em;
   overflow: hidden;
   position: relative;
   width: 100%;
 }
 
-.carousel__cell_images img.work_image {
+
+.carousel__cell_pagination {
+  align-items: center;
+  display: flex;
+  height: fit-content;
+  justify-content: center;
+  margin: 10px 0px;
   width: 100%;
-  position: absolute;
 }
 
-.carousel__cell_images .arrow_icon {
-  font-size: 32px;
+.carousel__cell_pagination .arrow_icon {
+  color: #fff;
+  display: flex;
+  font-size: 1.4em;
 }
 
-.carousel__image_prev_button,
-.carousel__image_next_button {
+.carousel__cell_pagination h1 {
+  border: solid 2px #fff;
+  font-size: 0.61em;
+  margin: 0;
+  padding: 5px 10px;
+}
+
+button.carousel__image_prev_button,
+button.carousel__image_next_button {
   background-color: transparent;
-  border: none;
+  border: solid 2px #fff;
+  color: #fff;
   cursor: pointer;
-  margin-top: -20px;
-  padding: 10px;
-  position: absolute;
-  top: 50%;
+  height: 100%;
+  padding: 5px 10px;
+  transition: all .1s ease;
 }
 
-.carousel__image_next_button {
-  right: 0;
+button.carousel__image_prev_button {
+  border-radius: 5px 0px 0px 5px;
+  border-right: none !important;
 }
+
+button.carousel__image_next_button {
+  border-left: none !important;
+  border-radius: 0px 5px 5px 0px;
+}
+
+button.carousel__image_prev_button:hover,
+button.carousel__image_next_button:hover,
+button.carousel__image_prev_button:active,
+button.carousel__image_next_button:active {
+  background-color: #fff;
+}
+
+button.carousel__image_prev_button:hover .arrow_icon,
+button.carousel__image_next_button:hover .arrow_icon,
+button.carousel__image_prev_button:active .arrow_icon,
+button.carousel__image_next_button:active .arrow_icon {
+  color: #000;
+}
+
+button.carousel__image_prev_button.disabled,
+button.carousel__image_next_button.disabled {
+  transition: none;
+  visibility: hidden;
+}
+
 
 .carousel__cell_description {
   align-items: center;
@@ -311,7 +352,7 @@ screen and (max-height: 768px) {
   }
 
   .carousel__cell_images {
-    height: 50%;
+    height: 45%;
   }
 
   .carousel__cell_images .arrow_icon {
@@ -333,7 +374,7 @@ screen and (max-height: 768px) {
   }
 
   .carousel__cell_images {
-    height: 45%;
+    height: 40%;
   }
 
 }
