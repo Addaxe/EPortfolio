@@ -37,13 +37,13 @@
 }
 
 .notfound.heading h1 {
-  font-size: 250px;
+  font-size: 200px;
   font-weight: bold;
   margin: 0;
 }
 
 h2.notfound.subheading  {
-  font-size: 70px;
+  font-size: 55px;
   margin: -40px 0 0 0 ;
   text-align: center;
   width: 100%;
@@ -58,7 +58,7 @@ h2.notfound.subheading  {
 
 .notfound.body p {
   font-family: "BarlowCondensedRegular";
-  font-size: 28px;
+  font-size: 24px;
   text-align: center;
 }
 
@@ -79,7 +79,7 @@ h2.notfound.subheading  {
   cursor: pointer;
   display: flex;
   font-family: "BarlowCondensedSemiBold";
-  font-size: 22px;
+  font-size: 20px;
   font-weight: normal;
   gap: 10px;
   letter-spacing: 2px;
@@ -111,8 +111,8 @@ h2.notfound.subheading  {
 }
 
 .notfound_cyberorb__model canvas {
-  height: 250px !important;
-  width: 250px !important;
+  height: 200px !important;
+  width: 200px !important;
 }
 
 @media screen and (max-width: 768px) {

@@ -18,8 +18,13 @@ const Works = () => {
       months: "JAN - FEB",
       year: "2024",
       techStack: ["ReactJS", "ThreeJS", "Figma"],
-      images: [],
-      description: "Lorem ipsum"
+      images: [
+        "/assets/work_images/eportfolio_v1/figma_process.png",
+        "/assets/work_images/eportfolio_v1/work_page_sketch.jpg",
+        "/assets/work_images/eportfolio_v1/initial_works_page.jpg",
+        "/assets/work_images/eportfolio_v1/logo_process.png",
+      ],
+      description: "I developed my e-portfolio to showcase my past experiences and programming skills. This is my first experience using Three.js to create an interactive 3D model."
     },
     {
       title: "TEAMWORK TOOL UI/UX REDESIGN",
@@ -35,40 +40,49 @@ const Works = () => {
         "/assets/work_images/teamwork_tool/rubric_levels.jpg",
         "/assets/work_images/teamwork_tool/extend_survey.png",
       ],
-      description: "Revamped an entire website used by multiple instructors at my university"
+      description: "I redesigned and implemented the new UI for Teamwork Tool, a surveying website used by University at Buffalo instructors to ensure fair grading in group work."
     },
     {
-      title: "TEAMWORK TOOL UI/UX REDESIGN",
-      months: "AUG - DEC",
+      title: "EXCALIBUR AUCTIONS WEBSITE",
+      months: "FEB - MAY",
       year: "2023",
-      techStack: ["ReactJS", "PHP", "MySQL"],
-      images: [],
-      description: "Lorem ipsum"
+      techStack: ["HTML/CSS", "JavaScript", "Flask"],
+      images: [
+        "/assets/work_images/excalibur_auctions/home_page.jpg",
+        "/assets/work_images/excalibur_auctions/create_auction.jpg",
+        "/assets/work_images/excalibur_auctions/login_register_page.jpg",
+        "/assets/work_images/excalibur_auctions/profile_page.jpg",
+      ],
+      description: "For my first front-end project, I designed and implemented a live auctioning website that allows users to big and create auctions in real-time."
     },
     {
-      title: "TEAMWORK TOOL UI/UX REDESIGN",
-      months: "AUG - DEC",
-      year: "2023",
-      techStack: ["ReactJS", "PHP", "MySQL"],
-      images: [],
-      description: "Lorem ipsum"
+      title: "BACKGROUND REMOVER @ lookthepart.tv",
+      months: "SEPT - DEC",
+      year: "2022",
+      techStack: ["Python", "PyTorch", "Keras"],
+      images: [
+        "/assets/work_images/ltp_background_remover/background_before_after1.png",
+        "/assets/work_images/ltp_background_remover/background_before_after2.png",
+        "/assets/work_images/ltp_background_remover/background_before_after3.png",
+        "/assets/work_images/ltp_background_remover/background_before_after4.jpg",
+        "/assets/work_images/ltp_background_remover/background_before_after5.png",
+      ],
+      description: "I developed a background remover tool to improve the process of identifying clothing in photos."
     },
     {
-      title: "TEAMWORK TOOL UI/UX REDESIGN",
-      months: "AUG - DEC",
-      year: "2023",
-      techStack: ["ReactJS", "PHP", "MySQL"],
-      images: [],
-      description: "Lorem ipsum"
+      title: "MAZE SOLVER (AI ALGORITHMS)",
+      months: "SEPT - DEC",
+      year: "2022",
+      techStack: ["Python", "Matplotlib", "NumPy"],
+      images: [
+        "/assets/work_images/maze_solver/bfs_search.png",
+        "/assets/work_images/maze_solver/dfs_search.png",
+        "/assets/work_images/maze_solver/greedy_search.png",
+        "/assets/work_images/maze_solver/astar_search.png",
+      ],
+      description: "Implemented and animated maze solving to demonstrate the efficiency of using four distinct search algorithms."
     },
-    {
-      title: "TEAMWORK TOOL UI/UX REDESIGN",
-      months: "AUG - DEC",
-      year: "2023",
-      techStack: ["ReactJS", "PHP", "MySQL"],
-      images: [],
-      description: "Lorem ipsum"
-    },
+
 
   ]
 
@@ -148,29 +162,34 @@ const Works = () => {
                         </div>
                       </div>
                     </div>
-                    <div 
-                      className="carousel__cell_images" 
+                    <div
+                      className="carousel__cell_images"
                       style={{
                         backgroundImage: `url(${data.images[currentImageIndex]})`,
-                        backgroundPosition: "left top",
+                        backgroundPosition: "center center",
                         backgroundSize: "cover",
                       }}
                     >
+                    </div>
+                    <div className="carousel__cell_pagination">
                       <button
-                        className="carousel__image_prev_button"
-                        style={{
-                          display: ((index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells)) || currentImageIndex === 0) ? "none" : "block",
-                        }}
+                        className={"carousel__image_prev_button" + ((index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === 0) ? " disabled" : "")}
+                        onClick={() => handleImagePrevButton()}
                       >
-                        <ArrowBackIcon className="arrow_icon" onClick={() => handleImagePrevButton()} />
+                        <ArrowBackIcon className="arrow_icon"/>
                       </button>
-                      <button
-                        className="carousel__image_next_button"
+                      <h1
                         style={{
-                          display: ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells)) || currentImageIndex === data.images.length - 1) ? "none" : "block",
+                          borderRadius: (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === 0) ? "5px 0px 0px 5px" : ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === data.images.length - 1) ? "0px 5px 5px 0px" : "0px")
                         }}
                       >
-                        <ArrowForwardIcon className="arrow_icon" onClick={() => handleImageNextButton()} />
+                        PHOTO {currentImageIndex + 1} of {data.images.length}
+                      </h1>
+                      <button
+                        className={"carousel__image_next_button" + ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === data.images.length - 1) ? " disabled" : "")}
+                        onClick={() => handleImageNextButton()}
+                      >
+                        <ArrowForwardIcon className="arrow_icon"/>
                       </button>
                     </div>
                     <div className="carousel__cell_description">
@@ -190,7 +209,7 @@ const Works = () => {
         <div className="works__carousel_buttons_mobile">
           <div className="carousel__prev_container">
             <button className="carousel__cell_prev" onClick={() => handleCarouselPrevButton()}>
-              <ArrowBackIcon className="arrow_icon"/>
+              <ArrowBackIcon className="arrow_icon" />
             </button>
           </div>
           <div className="carousel__next_container">
