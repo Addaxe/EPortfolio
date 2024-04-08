@@ -21,7 +21,10 @@ const Contact = () => {
           <h1>LET'S GET IN TOUCH!</h1>
           <p>Want to collaborate on a project? Feel free to reach out via email or LinkedIn!</p>
           <div className="contact__buttons_container">
-            <a href="">
+            <a
+              href="mailto:escobarreyesarianna@gmail.com"
+              target="_blank"
+            >
               <MailIcon className="contact_links__icon" />
             </a>
             <a
