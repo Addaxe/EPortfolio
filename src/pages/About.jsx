@@ -23,8 +23,16 @@ const About = () => {
           you can contact me <NavLink to="/contact">here.</NavLink>
           </p>
         </div>
-        <div className="about__image_container">
-          
+        <div className="about__image_container">  
+          <div className="about_aspect_ratio"/>
+          <div 
+            className="about_pfp"
+            style={{
+              backgroundImage: `url("/assets/about_profile.jpg")`,
+              backgroundSize: "cover",
+              backgroundPosition: "center center",
+           }}
+          />
         </div>
       </div>
     </div>
