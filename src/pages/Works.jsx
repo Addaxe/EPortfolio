@@ -165,7 +165,7 @@ const Works = () => {
                     <div
                       className="carousel__cell_images"
                       style={{
-                        backgroundImage: `url(${data.images[currentImageIndex]})`,
+                        backgroundImage: index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ? `url(${data.images[0]})` : `url(${data.images[currentImageIndex]})`,
                         backgroundPosition: "center center",
                         backgroundSize: "cover",
                       }}
@@ -176,20 +176,23 @@ const Works = () => {
                         className={"carousel__image_prev_button" + ((index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === 0) ? " disabled" : "")}
                         onClick={() => handleImagePrevButton()}
                       >
-                        <ArrowBackIcon className="arrow_icon"/>
+                        <ArrowBackIcon className="arrow_icon" />
                       </button>
                       <h1
                         style={{
                           borderRadius: (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === 0) ? "5px 0px 0px 5px" : ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === data.images.length - 1) ? "0px 5px 5px 0px" : "0px")
                         }}
                       >
-                        PHOTO {currentImageIndex + 1} of {data.images.length}
+                        {index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ?
+                          `PHOTO 0 of ${data.images.length}`
+                          : `PHOTO ${currentImageIndex + 1} of ${data.images.length}`
+                        }
                       </h1>
                       <button
                         className={"carousel__image_next_button" + ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === data.images.length - 1) ? " disabled" : "")}
                         onClick={() => handleImageNextButton()}
                       >
-                        <ArrowForwardIcon className="arrow_icon"/>
+                        <ArrowForwardIcon className="arrow_icon" />
                       </button>
                     </div>
                     <div className="carousel__cell_description">
