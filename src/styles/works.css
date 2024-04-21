@@ -369,12 +369,25 @@ screen and (max-height: 768px) {
 
 @media screen and (max-width: 380px) {
 
+  .scene {
+    height: calc(100% - 20px);
+  }
+
   .carousel__cell_content {
-    font-size: 26px;
+    font-size: 24px;
+    justify-content: center;
   }
 
   .carousel__cell_images {
     height: 40%;
+  }
+
+  .carousel__cell_pagination .arrow_icon {
+    font-size: 1.2em;
+  }
+
+  .carousel__cell_description {
+    flex-grow: 0;
   }
 
 }
