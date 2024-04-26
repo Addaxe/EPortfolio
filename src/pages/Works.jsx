@@ -3,13 +3,16 @@ import "../styles/works.css";
 
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+
+import ModalImage from "../Components/ModalImage";
 
 const Works = () => {
 
   const [currentCellIndex, setCurrentCellIndex] = useState(0);
   const [currentCellSize, setCurrentCellSize] = useState(600);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
+  const [isModalImageOpen, setModalImageOpen] = useState(false);
 
 
   const cellInfo = [
@@ -86,8 +89,6 @@ const Works = () => {
 
   ]
 
-  console.log(cellInfo[1].images[currentImageIndex][0])
-
   const cellSize = currentCellSize;
   const numberOfCells = cellInfo.length;
   const transformZValue = Math.round((cellSize / 2) / Math.tan(Math.PI / numberOfCells));
@@ -112,117 +113,136 @@ const Works = () => {
   }
 
   return (
-    <div className="works_page__container">
-      <div className="works__content_container">
-        <div className="carousel__prev_container">
-          <button className="carousel__cell_prev" onClick={() => handleCarouselPrevButton()}>
-            <ArrowBackIcon className="arrow_icon" />
-          </button>
-        </div>
-        <div className="carousel__container">
-          <div
-            className="scene"
-            id="scene"
-            style={{ width: `${cellSize}px` }}
-          >
-            <div
-              className="carousel"
-              style={{
-                transform: `translateZ(-${transformZValue}px) rotateY(${currentCellIndex / numberOfCells * -360}deg)`
-              }}
-            >
-              {cellInfo && cellInfo.map((data, index) => (
-                <div
-                  className="carousel__cell"
-                  key={index}
-                  id="carousel__cell"
-                  style={{
-                    boxShadow: index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ? "none" : "0px 0px 10px #7d97ff",
-                    opacity: index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ? 0.5 : 1,
-                    transform: `rotateY(${index * cellRotationDegree}deg) translateZ(${transformZValue}px)`,
-                    width: `${cellSize - 20}px`
-                  }}
-                >
-                  <div className="carousel__cell_content">
-                    <div className="carousel__cell_header">
-                      <div className="carousel__cell_timeline">
-                        <h1>{data.year}</h1>
-                        <h2>{data.months}</h2>
-                      </div>
-                      <div className="carousel__cell_headings">
-                        <div className="carousel__cell_title">
-                          {data.title}
-                        </div>
-                        <div className="carousel__cell_techstack">
-                          {
-                            Object.values(data.techStack).map((techName) => (
-                              <h1>{techName}</h1>
-                            ))
-                          }
-                        </div>
-                      </div>
-                    </div>
-                    <div
-                      className="carousel__cell_images"
-                      style={{
-                        backgroundImage: index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ? `url(${data.images[0]})` : `url(${data.images[currentImageIndex]})`,
-                        backgroundPosition: "center center",
-                        backgroundSize: "cover",
-                      }}
-                    >
-                    </div>
-                    <div className="carousel__cell_pagination">
-                      <button
-                        className={"carousel__image_prev_button" + ((index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === 0) ? " disabled" : "")}
-                        onClick={() => handleImagePrevButton()}
-                      >
-                        <ArrowBackIcon className="arrow_icon" />
-                      </button>
-                      <h1
-                        style={{
-                          borderRadius: (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === 0) ? "5px 0px 0px 5px" : ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === data.images.length - 1) ? "0px 5px 5px 0px" : "0px")
-                        }}
-                      >
-                        {index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ?
-                          `PHOTO 0 of ${data.images.length}`
-                          : `PHOTO ${currentImageIndex + 1} of ${data.images.length}`
-                        }
-                      </h1>
-                      <button
-                        className={"carousel__image_next_button" + ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === data.images.length - 1) ? " disabled" : "")}
-                        onClick={() => handleImageNextButton()}
-                      >
-                        <ArrowForwardIcon className="arrow_icon" />
-                      </button>
-                    </div>
-                    <div className="carousel__cell_description">
-                      {data.description}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="carousel__next_container">
-          <button className="carousel__cell_next" onClick={() => handleCarouselNextButton()}>
-            <ArrowForwardIcon className="arrow_icon" />
-          </button>
-        </div>
-        <div className="works__carousel_buttons_mobile">
+    <>
+      <div className="works_page__container">
+        <div className="works__content_container">
           <div className="carousel__prev_container">
             <button className="carousel__cell_prev" onClick={() => handleCarouselPrevButton()}>
               <ArrowBackIcon className="arrow_icon" />
             </button>
+          </div>
+          <div className="carousel__container">
+            <div
+              className="scene"
+              id="scene"
+              style={{ width: `${cellSize}px` }}
+            >
+              <div
+                className="carousel"
+                style={{
+                  transform: `translateZ(-${transformZValue}px) rotateY(${currentCellIndex / numberOfCells * -360}deg)`
+                }}
+              >
+                {cellInfo && cellInfo.map((data, index) => (
+                  <div
+                    className="carousel__cell"
+                    key={index}
+                    id="carousel__cell"
+                    style={{
+                      boxShadow: index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ? "none" : "0px 0px 10px #7d97ff",
+                      opacity: index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ? 0.5 : 1,
+                      transform: `rotateY(${index * cellRotationDegree}deg) translateZ(${transformZValue}px)`,
+                      width: `${cellSize - 20}px`
+                    }}
+                  >
+                    <div className="carousel__cell_content">
+                      <div className="carousel__cell_header">
+                        <div className="carousel__cell_timeline">
+                          <h1>{data.year}</h1>
+                          <h2>{data.months}</h2>
+                        </div>
+                        <div className="carousel__cell_headings">
+                          <div className="carousel__cell_title">
+                            {data.title}
+                          </div>
+                          <div className="carousel__cell_techstack">
+                            {
+                              Object.values(data.techStack).map((techName) => (
+                                <h1>{techName}</h1>
+                              ))
+                            }
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        className="carousel__cell_images"
+                        style={{
+                          backgroundImage: index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ? `url(${data.images[0]})` : `url(${data.images[currentImageIndex]})`,
+                          backgroundPosition: "center center",
+                          backgroundSize: "cover",
+                        }}
+                      >
+                      </div>
+                      <div className="carousel__cell_image_buttons">
+                        <div className="carousel__cell_pagination">
+                          <button
+                            className={"carousel__image_prev_button" + ((index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === 0) ? " disabled" : "")}
+                            onClick={() => handleImagePrevButton()}
+                          >
+                            <ArrowBackIcon className="arrow_icon" />
+                          </button>
+                          <h1
+                            style={{
+                              borderRadius: (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === 0) ? "5px 0px 0px 5px" : ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === data.images.length - 1) ? "0px 5px 5px 0px" : "0px")
+                            }}
+                          >
+                            {index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) ?
+                              `PHOTO 0 of ${data.images.length}`
+                              : `PHOTO ${currentImageIndex + 1} of ${data.images.length}`
+                            }
+                          </h1>
+                          <button
+                            className={"carousel__image_next_button" + ((data.images && data.images.length === 0) || (index !== (((currentCellIndex % numberOfCells) + numberOfCells) % numberOfCells) || currentImageIndex === data.images.length - 1) ? " disabled" : "")}
+                            onClick={() => handleImageNextButton()}
+                          >
+                            <ArrowForwardIcon className="arrow_icon" />
+                          </button>
+                        </div>
+                        <button
+                          className="carousel__image_fullscreen_button"
+                          onClick={() => setModalImageOpen(true)}
+                        >
+                          <FullscreenIcon className="fullscreen_icon" />
+                        </button>
+                      </div>
+                      <div className="carousel__cell_description">
+                        {data.description}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
           <div className="carousel__next_container">
             <button className="carousel__cell_next" onClick={() => handleCarouselNextButton()}>
               <ArrowForwardIcon className="arrow_icon" />
             </button>
           </div>
+          <div className="works__carousel_buttons_mobile">
+            <div className="carousel__prev_container">
+              <button className="carousel__cell_prev" onClick={() => handleCarouselPrevButton()}>
+                <ArrowBackIcon className="arrow_icon" />
+              </button>
+            </div>
+            <div className="carousel__next_container">
+              <button className="carousel__cell_next" onClick={() => handleCarouselNextButton()}>
+                <ArrowForwardIcon className="arrow_icon" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+      {isModalImageOpen && (
+        <ModalImage
+          urls={cellInfo[currentCellIndex].images}
+          imageIndex={currentImageIndex}
+          handleImagePrevButton={handleImagePrevButton}
+          handleImageNextButton={handleImageNextButton}
+          setModalImageOpen={setModalImageOpen}
+        />
+      )}
+    </>
   );
 };
 
