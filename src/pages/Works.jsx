@@ -235,7 +235,7 @@ const Works = () => {
       </div>
       {isModalImageOpen && (
         <ModalImage
-          urls={cellInfo[currentCellIndex].images}
+          urls={cellInfo[currentCellIndex % numberOfCells].images}
           imageIndex={currentImageIndex}
           handleImagePrevButton={handleImagePrevButton}
           handleImageNextButton={handleImageNextButton}
