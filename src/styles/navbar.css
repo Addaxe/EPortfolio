@@ -36,6 +36,14 @@
   background-color: #fff;
 }
 
+.nav-left-slant svg {
+  margin-left: -1px;
+}
+
+.nav-right-slant svg {
+  margin-right: -1px;
+}
+
 .navbar--container {
   align-items: center;
   display: flex;
