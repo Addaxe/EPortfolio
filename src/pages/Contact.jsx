@@ -1,8 +1,6 @@
 import React, { useEffect, Suspense } from "react";
 import "../styles/contact.css"
 
-import { Application } from '@splinetool/runtime';
-
 import MailIcon from '@mui/icons-material/Mail';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
