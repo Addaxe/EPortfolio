@@ -54,7 +54,7 @@ export default function Model(props) {
           intensity={0.8}
           width={300}
           height={300}
-          kernelSize={3}
+          kernelSize={4}
           luminanceThreshold={0.1}
           luminanceSmoothing={0.7}
           mipmapBlur={false}
